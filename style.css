@@ -64,6 +64,7 @@ h2 b { font-weight: 900; font-stretch: 150%; }
   .grid { grid-template-columns: repeat(6, 1fr); }
   .tile { grid-column: span 4; }
   .tile.tall, .three .tile { grid-column: span 2; }
+  .pair .tile:nth-last-child(-n+2) { grid-column: span 3; }
   .art { height: clamp(16rem, 32vw, 33rem); }
   .three .art { height: auto; aspect-ratio: 16 / 9; }
 }

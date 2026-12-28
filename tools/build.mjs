@@ -50,8 +50,10 @@ const bar = (up) => `<header class="bar">
   <nav aria-label="Main"><a href="${up}#games">Games</a><a href="${up}#contact">Contact</a></nav>
 </header>`;
 
-const live = games.filter((g) => g.live), soon = games.filter((g) => !g.live);
 const by = (slug) => games.find((g) => g.slug === slug);
+const live = games.filter((g) => g.live);
+const soon = ['kadeos-unknown-battlegrounds', 'tidy-mart', 'dont-feed-the-fox', 'shred-the-wood', 'fun-factory', 'ricochet-rush', 'squirrel-life-simulator', 'ninja-stealth-village', 'camp-bluff', 'animal-fight', 'shadow-run'].map(by);
+if (live.length + soon.length !== games.length) throw new Error('A game is missing from the home page.');
 
 /* ---------- home ---------- */
 const lineup = ['snake-queen-revenge', 'kadeos-jet-rush-royale', 'animal-vs-alien', 'hunted-doll-eater', 'dont-feed-the-fox', 'tidy-mart', 'shoot-master-remake', 'kadeos-unknown-battlegrounds', 'basket-delivery-puzzle-sort'].map(by);
@@ -83,7 +85,7 @@ ${lineup.map((g) => `    <li${g.slug === 'dont-feed-the-fox' ? ' class="open"' :
   </section>
   <section id="soon" class="wrap">
     <h2>In <b>development</b></h2>
-    <ul class="grid three">
+    <ul class="grid three${soon.length % 3 === 2 ? ' pair' : ''}">
     ${soon.map(tile).join('\n    ')}
     </ul>
   </section>
@@ -121,17 +123,17 @@ ${bar(up)}
       ${g.how.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
       <dl>
         <div><dt>Type</dt><dd>${esc(g.type)}</dd></div>
-        <div><dt>Made for</dt><dd>${g.ios ? 'Android, iPhone and iPad' : 'Android'}</dd></div>
-        <div><dt>Privacy</dt><dd><a href="${up}privacy/${g.slug}/">Privacy policy</a></dd></div>
+        ${g.privacy ? `<div><dt>Made for</dt><dd>${g.ios ? 'Android, iPhone and iPad' : 'Android'}</dd></div>
+        <div><dt>Privacy</dt><dd><a href="${up}privacy/${g.slug}/">Privacy policy</a></dd></div>` : ''}
       </dl>
     </div>
   </section>
-  <ul class="shots${g.portrait ? ' portrait' : ''}" tabindex="0" aria-label="Pictures from the game">
+  ${g.shots ? `<ul class="shots${g.portrait ? ' portrait' : ''}" tabindex="0" aria-label="Pictures from the game">
     ${g.shots.map((s, i) => `<li>${img(up, `${g.slug}/${i + 1}`, g.shotAlt[i])}<p>${esc(s)}</p></li>`).join('\n    ')}
-  </ul>
+  </ul>` : ''}
   <a class="next" href="${up}games/${next.slug}/"><span>Next game</span> ${esc(next.name)}</a>
 </main>
-${foot(up, `privacy/${g.slug}/`)}`);
+${foot(up, g.privacy ? `privacy/${g.slug}/` : 'privacy/')}`);
 }
 
 /* ---------- Hunted Doll Eater keeps the page made for it ---------- */
@@ -271,7 +273,7 @@ function policy(g) {
   return out.join('\n  ');
 }
 
-for (const g of games) {
+for (const g of games.filter((x) => x.privacy)) {
   const up = '../../';
   save(`privacy/${g.slug}/index.html`, `${head({ up, path: `privacy/${g.slug}/`, title: `Privacy policy: ${g.name}`, desc: `What data ${g.name} uses, who receives it, and the choices you have.` })}
 <body class="doc">
@@ -294,8 +296,9 @@ ${bar('../')}
   <p class="date">Last updated ${studio.policyDate}</p>
   <p>Each game uses different services, so each one has its own policy.</p>
   <ul class="policies">
-    ${order.map((g) => `<li><a href="${g.slug}/">${esc(g.name)}</a></li>`).join('\n    ')}
+    ${order.filter((g) => g.privacy).map((g) => `<li><a href="${g.slug}/">${esc(g.name)}</a></li>`).join('\n    ')}
   </ul>
+  <p>Our other games are still being made and cannot be downloaded yet. Each one gets its own policy here before it is released.</p>
   <h2>This website</h2>
   <p>The site has no cookies, ads, analytics or forms, and it loads nothing from other companies. It is hosted on GitHub Pages, and GitHub records visitors’ IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
   <h2>Contact</h2>

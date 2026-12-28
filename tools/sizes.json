@@ -170,5 +170,117 @@
 "animal-vs-alien/3": [
 381,
 772
+],
+"shred-the-wood/tile": [
+1280,
+720
+],
+"shred-the-wood/1": [
+1280,
+720
+],
+"shred-the-wood/2": [
+1280,
+720
+],
+"shred-the-wood/3": [
+1280,
+720
+],
+"fun-factory/tile": [
+1024,
+576
+],
+"ricochet-rush/tile": [
+1280,
+720
+],
+"ricochet-rush/1": [
+1280,
+720
+],
+"ricochet-rush/2": [
+1280,
+720
+],
+"ricochet-rush/3": [
+1280,
+720
+],
+"squirrel-life-simulator/tile": [
+960,
+540
+],
+"squirrel-life-simulator/1": [
+1280,
+720
+],
+"squirrel-life-simulator/2": [
+1280,
+720
+],
+"squirrel-life-simulator/3": [
+1280,
+720
+],
+"ninja-stealth-village/tile": [
+1110,
+625
+],
+"ninja-stealth-village/1": [
+1280,
+720
+],
+"ninja-stealth-village/2": [
+1280,
+720
+],
+"camp-bluff/tile": [
+1024,
+576
+],
+"camp-bluff/1": [
+1280,
+720
+],
+"camp-bluff/2": [
+1280,
+720
+],
+"camp-bluff/3": [
+1280,
+720
+],
+"camp-bluff/4": [
+1280,
+720
+],
+"animal-fight/tile": [
+1280,
+720
+],
+"shadow-run/tile": [
+1280,
+720
+],
+"animal-fight/1": [
+658,
+1280
+],
+"animal-fight/2": [
+658,
+1280
+],
+"animal-fight/3": [
+658,
+1280
+],
+"animal-fight/4": [
+658,
+1280
+],
+"animal-fight/5": [
+658,
+1280
 ]
 }
