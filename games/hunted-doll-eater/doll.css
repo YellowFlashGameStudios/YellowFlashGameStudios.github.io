@@ -1,0 +1,60 @@
+@font-face { font-family: "Hanken Grotesk"; src: url("../../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --ink: #0b0909; --bone: #e9e0cc; --ash: #a99e90; --ember: #d9382d; --blood: #7d1310; --page: 68rem; --gap: clamp(1.25rem, 5vw, 4rem); --label: "Hanken Grotesk", Verdana, sans-serif; --story: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--bone); background: var(--ink); font: 1.125rem/1.65 var(--story); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; }
+h1, h2 { line-height: .92; margin: 0; text-transform: uppercase; text-wrap: balance; }
+
+/* Headings are drawn shapes, because the lettering's font file may not be shared. */
+h1 svg, h2 svg { height: 1.042em; overflow: visible; fill: currentColor; vertical-align: top; margin: -.06em .06em -.06em 0; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* a seam of thread, the game's divider */
+.seam { height: 14px; border: 0; margin: 0; background: repeating-linear-gradient(107deg, var(--thread, var(--ember)) 0 3px, transparent 3px 15px); }
+
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.hero picture { position: absolute; inset: 0; z-index: -2; }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 40%; transform-origin: 68% 38%; transform: scale(var(--near, 1)); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 9 9 / .94) 0, rgb(11 9 9 / .72) 34%, transparent 66%), linear-gradient(0deg, var(--ink) 0, transparent 42%); }
+.hero div { padding: 2rem var(--gap) clamp(2.5rem, 9vh, 6rem); max-width: 46rem; }
+.hero h1 { font-size: clamp(4rem, 12.5vw, 9.5rem); }
+.hero h1 span { display: block; }
+.hero h1 .low { font-size: .77em; }
+.hero nav { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 1.5rem; padding: 1.25rem var(--gap); font: 700 1rem/1.4 var(--label); }
+.hero nav a { text-decoration: none; }
+.hero nav a:hover { text-decoration: underline; }
+.hero em { color: var(--ember); font-style: normal; }
+.hero .seam { width: min(100%, 27rem); margin: 1rem 0 1.5rem; --thread: var(--bone); animation: sew 1.6s .2s cubic-bezier(.2, .7, .2, 1) both; }
+.hero p { max-width: 27rem; margin: 0 0 1.75rem; }
+@keyframes sew { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+.play { display: inline-block; font: 700 1rem/1 var(--label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: #fff; background: var(--blood); padding: 1.15rem 1.6rem; transition: background .15s; }
+.play:hover { background: #a11a15; }
+
+.wrap { max-width: var(--page); margin: 0 auto; padding: clamp(4rem, 11vw, 8rem) var(--gap); }
+.wrap h2 { font-size: clamp(2.5rem, 6.5vw, 4.5rem); max-width: 14ch; }
+.wrap h2 + p { max-width: 34rem; margin: 1.25rem 0 0; }
+
+.stills { display: grid; grid-auto-flow: column; grid-auto-columns: min(80vw, 34rem); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 var(--gap) 1.5rem; scrollbar-color: var(--blood) transparent; }
+.stills li { scroll-snap-align: center; }
+.stills img { width: 100%; height: auto; }
+.stills p { margin: .75rem 0 0; color: var(--ash); }
+
+.chapters { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.chapters li { display: flex; align-items: center; gap: 1.25rem; padding: .9rem 0; border-bottom: 1px solid rgb(233 224 204 / .16); font: 700 1.15rem/1.3 var(--label); }
+.chapters i { font-size: 2.5rem; line-height: 1; color: var(--ember); min-width: 1.4em; }
+.chapters svg { height: 1.042em; fill: currentColor; vertical-align: top; }
+.chapters li:last-child { border: 0; color: var(--ash); }
+.chapters li:last-child i { color: var(--ash); }
+
+footer { border-top: 1px solid rgb(233 224 204 / .16); }
+footer div { max-width: var(--page); margin: 0 auto; padding: 2rem var(--gap) 3rem; display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; color: var(--ash); font-size: 1rem; }
+footer p { margin: 0; }
+footer nav { display: flex; gap: 1.5rem; }
+
+@media (max-width: 45rem) { .hero img { object-position: 50% 30%; } .hero::after { background: linear-gradient(0deg, var(--ink) 18%, rgb(11 9 9 / .55) 48%, transparent 76%); } }
+@media (prefers-reduced-motion: reduce) { .hero .seam { animation: none; } }

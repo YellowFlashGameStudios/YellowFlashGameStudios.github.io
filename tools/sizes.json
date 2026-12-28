@@ -1,0 +1,174 @@
+{
+"lineup/doll": [
+900,
+900
+],
+"lineup/snake": [
+729,
+972
+],
+"lineup/shoot": [
+900,
+900
+],
+"lineup/alien": [
+900,
+900
+],
+"lineup/jet": [
+900,
+900
+],
+"lineup/basket": [
+900,
+900
+],
+"lineup/kub": [
+750,
+1000
+],
+"lineup/tidy": [
+900,
+900
+],
+"lineup/fox": [
+900,
+791
+],
+"hunted-doll-eater/tile": [
+1280,
+720
+],
+"kadeos-jet-rush-royale/tile": [
+1280,
+720
+],
+"basket-delivery-puzzle-sort/tile": [
+1280,
+720
+],
+"snake-queen-revenge/tile": [
+900,
+1017
+],
+"shoot-master-remake/tile": [
+512,
+512
+],
+"animal-vs-alien/tile": [
+512,
+512
+],
+"kadeos-unknown-battlegrounds/tile": [
+1280,
+720
+],
+"tidy-mart/tile": [
+1280,
+720
+],
+"dont-feed-the-fox/tile": [
+1280,
+720
+],
+"kadeos-jet-rush-royale/1": [
+1280,
+720
+],
+"kadeos-jet-rush-royale/2": [
+1280,
+720
+],
+"kadeos-jet-rush-royale/3": [
+1280,
+720
+],
+"kadeos-jet-rush-royale/4": [
+1280,
+720
+],
+"kadeos-unknown-battlegrounds/1": [
+1280,
+720
+],
+"kadeos-unknown-battlegrounds/2": [
+1280,
+720
+],
+"kadeos-unknown-battlegrounds/3": [
+1280,
+720
+],
+"kadeos-unknown-battlegrounds/4": [
+1280,
+720
+],
+"tidy-mart/1": [
+1280,
+720
+],
+"tidy-mart/2": [
+1280,
+720
+],
+"tidy-mart/3": [
+1280,
+720
+],
+"basket-delivery-puzzle-sort/1": [
+1280,
+720
+],
+"basket-delivery-puzzle-sort/2": [
+1280,
+720
+],
+"dont-feed-the-fox/1": [
+1280,
+720
+],
+"dont-feed-the-fox/2": [
+1280,
+720
+],
+"dont-feed-the-fox/3": [
+1280,
+720
+],
+"snake-queen-revenge/1": [
+720,
+1280
+],
+"snake-queen-revenge/2": [
+720,
+1280
+],
+"snake-queen-revenge/3": [
+467,
+778
+],
+"snake-queen-revenge/4": [
+420,
+788
+],
+"shoot-master-remake/1": [
+526,
+1068
+],
+"shoot-master-remake/2": [
+522,
+1076
+],
+"animal-vs-alien/1": [
+380,
+773
+],
+"animal-vs-alien/2": [
+380,
+775
+],
+"animal-vs-alien/3": [
+381,
+772
+]
+}

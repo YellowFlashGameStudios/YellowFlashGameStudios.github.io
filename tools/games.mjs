@@ -1,0 +1,200 @@
+// Every fact on the site about a game lives here. Change it, then run: node tools/build.mjs
+
+export const studio = {
+  name: 'Yellow Flash Studio',
+  email: 'aghabilaldaraz@gmail.com',
+  url: 'https://yellowflashgamestudios.github.io',
+  store: 'https://play.google.com/store/apps/dev?id=7605835543563000770',
+  policyDate: '29 December 2026',
+};
+
+const play = (id) => `https://play.google.com/store/apps/details?id=${id}`;
+const METRICODE = 'MetriCode Publishers';
+
+// Companies that receive data from a game, with their own privacy pages.
+export const partners = {
+  admob: ['Google AdMob', 'https://policies.google.com/technologies/partner-sites'],
+  applovin: ['AppLovin', 'https://legal.applovin.com/privacy/'],
+  unity: ['Unity Ads', 'https://unity.com/legal/game-player-and-app-user-privacy-policy'],
+  liftoff: ['Liftoff (Vungle)', 'https://liftoff.ai/privacy-policy/'],
+  mintegral: ['Mintegral', 'https://www.mintegral.com/en/privacy'],
+  tradplus: ['TradPlus', 'https://www.tradplusad.com/privacy-policy?active=3'],
+  topon: ['TopOn', 'https://www.toponad.net/en/privacy-policy'],
+  meta: ['Meta Audience Network', 'https://www.facebook.com/privacy/policy'],
+  pangle: ['Pangle', 'https://www.pangleglobal.com/privacy'],
+  chartboost: ['Chartboost', 'https://docs.chartboost.com/en/legal/privacy-policy/'],
+  digitalturbine: ['Digital Turbine (Fyber and AdColony)', 'https://www.digitalturbine.com/legal/privacy-policy'],
+  inmobi: ['InMobi', 'https://advertising.inmobi.com/privacy-policy'],
+  yandex: ['Yandex Ads and AppMetrica', 'https://yandex.com/legal/confidential/en/'],
+  bigo: ['BIGO Ads', 'https://www.bigossp.com/privacy'],
+  vk: ['myTarget (VK)', null],
+};
+
+export const games = [
+  {
+    slug: 'hunted-doll-eater', name: 'Hunted Doll Eater', id: 'com.ossogamerz.hunteddolleater',
+    live: true, type: 'Horror', custom: true, lineup: 'doll',
+    line: 'A dark house, a locked wing, and a doll who comes looking for you.',
+    alt: 'Tatters, a stitched doll with one burning eye and too many teeth, crawling out from under a bed.',
+    privacy: {
+      stored: 'the chapters you have unlocked, your sound, music, vibration and look speed settings, and whether you removed ads',
+      ads: { via: 'admob', with: ['applovin', 'liftoff', 'mintegral', 'unity'] },
+      purchases: 'You can remove the banner and full-screen ads with a one-time purchase. Videos you choose to watch for a hint or a second chance stay available.',
+      notifications: true, consent: 'settings-privacy', horror: true,
+    },
+  },
+  {
+    slug: 'snake-queen-revenge', name: 'Snake Queen Revenge', id: 'com.ossogamerz.snakequeenrevenge',
+    live: true, type: 'Stealth action', lineup: 'snake', tall: true,
+    line: 'They took her king and her stone. Slip past their lights and take it back.',
+    alt: 'The snake queen, with a gold crown and emerald scales, holding her king in a temple at night.',
+    colours: ['#1f1547', '#f7ead0', '#9be36f', '#17130a'],
+    how: [
+      'A gang rode into the temple, took the queen’s king and stole her stone. Now she is going after them, one guarded ruin at a time.',
+      'You see each level from above: walls, tall grass, gates, and guards with lamps. Stay out of their sight.',
+      'Collect the gems on the way, and strike when a guard is looking somewhere else.',
+    ],
+    shots: ['The gang arrives.', 'He has the stone.', 'Seven gems out of eight.', 'Level 1 waits.'], portrait: true,
+    shotAlt: ['Drawing of the gang’s leader in a red beret with riders behind him.', 'Drawing of the leader holding up a glowing blue stone.', 'A level from above, with walls, torches, gates and two guards.', 'The title screen over the first level.'],
+    privacy: {
+      stored: 'the levels you have finished, your gems and your settings',
+      ads: { via: 'admob', with: [] },
+      analytics: [
+        ['Google Analytics for Firebase and Firebase Crashlytics', 'https://firebase.google.com/support/privacy'],
+        ['GameAnalytics', 'https://www.gameanalytics.com/trust/privacy-notice'],
+        ['Singular', 'https://www.singular.net/privacy-policy/'],
+      ],
+      notifications: true, consent: 'message',
+    },
+  },
+  {
+    slug: 'kadeos-jet-rush-royale', name: 'Kadeo’s Jet Rush Royale', id: 'com.yellowflashstudios.kadeosjetrushroyale', by: METRICODE,
+    live: true, type: 'Arcade jet racing', lineup: 'jet', video: true,
+    line: 'Race 19 rival pilots through the city. Roll, dodge and fire back.',
+    alt: 'A blue jet and a yellow jet racing low between city towers.',
+    colours: ['#bfe8ff', '#0c1c3b', '#ffd60a', '#0c1c3b'],
+    how: [
+      'Steer with one finger through canyons, cities and stormy skies, with 19 rivals on every side.',
+      'Tap to fire missiles, swarms, EMPs and mines. Barrel roll when one is coming for you.',
+      'Near misses fill your afterburner, so fly closer than feels sensible.',
+      'Story Mode follows Kadeo from rookie to ace over ten jobs. Rival Run lasts as long as you do.',
+      'There are six jets to unlock, upgrade and paint.',
+    ],
+    shots: ['Ninth of twenty. Plenty of time.', 'Stay between the walls.', 'A near miss is a speed boost.', 'So is a second one.'],
+    shotAlt: ['Jets flying through a blue gate over a road.', 'A turn through white towers with rivals ahead.', 'A blue jet passing close to a wall at sunset, with a near miss message.', 'A blue jet collecting coins behind two rivals at sunset.'],
+    privacy: {
+      stored: 'the jobs you have finished, your coins, jets, upgrades and settings',
+      ads: { via: 'admob', with: ['applovin', 'unity', 'liftoff'] }, consent: 'message',
+    },
+  },
+  {
+    slug: 'animal-vs-alien', name: 'Animal vs Alien', id: 'com.ossogamerz.animalvalien.game',
+    live: true, type: 'Shooter puzzle', lineup: 'alien', tall: true,
+    line: 'Cats with cannons. Match their colour to the blocks and clear the wall.',
+    alt: 'An orange cat with a blue cannon strapped to its back, on a moonlit path between pumpkins.',
+    colours: ['#e9a14a', '#2b1207', '#5d2a86', '#ffffff'],
+    how: [
+      'The aliens have landed, and the animals have found some cannons.',
+      'Pick who goes to the firing line next. Each animal shoots at blocks of its own colour, and the number on its back is how many shots it has.',
+      'There are only a few places on the line, so the order you choose is the puzzle.',
+    ],
+    shots: ['Red cat, red blocks.', 'Choose who goes first.', 'Ready when you are.'], portrait: true,
+    shotAlt: ['A red cat firing at a wall of red blocks.', 'A full wall of yellow blocks with red and yellow cats waiting below.', 'The loading screen, with a cat carrying its cannon through a wheat field.'],
+    privacy: {
+      stored: 'the levels you have finished, your coins and your settings',
+      ads: { via: 'topon', with: ['applovin', 'bigo', 'chartboost', 'digitalturbine', 'inmobi', 'meta', 'mintegral', 'vk', 'tradplus', 'unity', 'yandex'] },
+      phoneState: true,
+    },
+  },
+  {
+    slug: 'basket-delivery-puzzle-sort', name: 'Basket Delivery Puzzle Sort', id: 'com.yellowflashstudios.deliverbasletsortpuzzle', by: METRICODE,
+    live: true, type: 'Colour sorting puzzle', lineup: 'basket', video: true,
+    line: 'Spill the marbles, sort the colours, load the truck.',
+    alt: 'Boxes of coloured marbles above a round conveyor, with a red truck driving off full of baskets.',
+    colours: ['#1d50d8', '#ffffff', '#ffc93c', '#17130a'],
+    how: [
+      'Tap a box and its marbles spill onto the conveyor.',
+      'Each marble rides around until it meets a basket of its own colour. Three marbles fill a basket, and the full ones roll off to the truck.',
+      'The belt only holds so many. Fill it with colours nobody wants and the level is over.',
+    ],
+    shots: ['Everything starts at the top.', 'Three marbles to a basket.'],
+    shotAlt: ['The whole board: boxes at the top, a conveyor in the middle and baskets below.', 'Close view of marbles riding the conveyor above rows of baskets.'],
+    privacy: {
+      stored: 'the levels you have finished, your coins, boosters, trucks, town buildings, daily rewards and settings, and a short record of recent purchases so that nothing is delivered twice',
+      ads: { via: 'admob', with: ['applovin', 'unity', 'liftoff'] },
+      purchases: 'The game offers coin packs and Remove Ads. Remove Ads stops the ads between levels. Reward videos stay available if you want them.',
+      consent: 'message',
+    },
+  },
+  {
+    slug: 'shoot-master-remake', name: 'Shoot Master Remake', id: 'com.ossogamerz.shootmaster',
+    live: true, type: 'Sniper action', lineup: 'shoot', tall: true,
+    line: 'One rifle and a good view of the whole street. Line up the shot.',
+    alt: 'A cowboy hat above two crossed guns, with an explosion behind them.',
+    colours: ['#f4c06a', '#2b1206', '#a5231b', '#ffffff'],
+    how: [
+      'You are up high with a rifle, and the street below needs clearing.',
+      'Look at what is around your targets before you shoot. Cranes, wrecking balls and TNT can do the work of several bullets.',
+      'Levels move from city blocks to building sites to the open desert.',
+    ],
+    shots: ['Level 11, out in the desert.', 'Nicely done.'], portrait: true,
+    shotAlt: ['A sniper aiming at small targets on a desert road.', 'The level completed screen.'],
+    privacy: { stored: 'the levels you have finished, your coins and your settings', ads: { via: null, with: [] } },
+  },
+  {
+    slug: 'kadeos-unknown-battlegrounds', name: 'Kadeo’s Unknown BattleGrounds', id: 'com.yellowflashstudios.kadeoTheftAuto',
+    live: false, type: 'Third-person shooter', lineup: 'kub', video: true, sound: true,
+    line: 'Four minutes, one toy city, and the most knockouts wins.',
+    alt: 'Kadeo in a yellow jumpsuit with other fighters behind, on a cartoon city street.',
+    colours: ['#cdc6ff', '#1b1636', '#ffd60a', '#1b1636'],
+    how: [
+      'Every match is a four-minute brawl in a bright toy city. Get knocked out and you are back seconds later.',
+      'Play online with other people, or offline against 23 bots.',
+      'Build three loadouts of three guns, then find the big ones in supply drops: minigun, bazooka, grenade launcher.',
+      'Climb ladders, run along walls, get onto the roofs, and cross town on a skateboard.',
+      'It is all cartoon. There is no blood.',
+    ],
+    shots: ['Parked cars do not stay parked.', 'The roofs are open.', 'Supply drops bring the big guns.', 'Pick an outfit.'],
+    shotAlt: ['Kadeo running from an exploding car.', 'Kadeo on a roof looking over a park and the city.', 'A supply crate landing under a red and white parachute.', 'The outfit screen, with Kadeo in navy blue.'],
+    privacy: {
+      stored: 'your coins, levels, missions, outfits, loadouts and settings, your friends list and the last lines of your chats',
+      online: true, ads: { via: 'admob', with: ['applovin', 'unity', 'liftoff'] }, consent: 'settings',
+    },
+  },
+  {
+    slug: 'tidy-mart', name: 'Tidy Mart', id: 'com.yellowflashstudios.tidymart',
+    live: false, type: 'Tidying simulator', lineup: 'tidy', video: true,
+    line: 'Everything in the supermarket is on the floor. You know what to do.',
+    alt: 'A worker in yellow with both arms in the air, throwing groceries in front of the bakery shelves.',
+    colours: ['#c9243a', '#fff6e8', '#ffd23f', '#17130a'],
+    how: [
+      'A supermarket, and more than 500 things on its floor. Pick them up, carry them to the right shelf and watch them stock themselves.',
+      'Clear a section and the next one opens: food downstairs, home and toys upstairs.',
+      'Once the ground floor is tidy the grille rolls up and the customers stream in.',
+      'You can walk through the junk. It is quite satisfying.',
+    ],
+    shots: ['Start with the fruit.', 'Do not stop at eleven.', 'That is more like it.'],
+    shotAlt: ['Oranges and tomatoes scattered around a shopping cart.', 'A shopping cart on a littered shop floor with an 11 times combo.', 'Apples flying onto a nearly full fruit shelf.'],
+    privacy: { stored: 'your progress, coins and settings', early: true },
+  },
+  {
+    slug: 'dont-feed-the-fox', name: 'Don’t Feed the Fox', id: 'com.yellowflashstudiosgames.animalrescue.puzzle',
+    live: false, type: 'Puzzle', lineup: 'fox', ios: true,
+    line: 'Tap the animals home, one by one, and don’t let the fox see lunch.',
+    alt: 'A worried-looking fox at night with a chicken sitting on its head.',
+    colours: ['#142a5c', '#fff1de', '#ff9233', '#17130a'],
+    how: [
+      'Tap an animal and it runs off the board. Get everyone home and you win.',
+      'The fox eats anything it can see. So every animal in your way is also hiding someone.',
+      'Move the cow, and the chicken behind it is in plain view.',
+      'There is no timer. Think for as long as you like.',
+    ],
+    shots: ['The guard is on duty.', 'The dotted line is what they can see.', 'Dogs are on your side.'],
+    shotAlt: ['A chicken outside its coop at night, with a fox creeping in from the left.', 'A puzzle board with a dotted line running from a fox across the grass.', 'A puzzle board with a fox, a wolf, a chicken, a sheep and a sheepdog.'],
+    privacy: {
+      stored: 'your progress and settings',
+      ads: { via: 'tradplus', with: ['admob', 'applovin', 'unity', 'liftoff', 'meta', 'mintegral', 'pangle'] },
+      purchases: 'The game offers optional purchases.', stores: true, ios: true,
+    },
+  },
+].map((g) => ({ ...g, play: g.live ? play(g.id) : null }));
