@@ -22,6 +22,7 @@ export const partners = {
   meta: ['Meta Audience Network', 'https://www.facebook.com/privacy/policy'],
   pangle: ['Pangle', 'https://www.pangleglobal.com/privacy'],
   chartboost: ['Chartboost', 'https://docs.chartboost.com/en/legal/privacy-policy/'],
+  dtexchange: ['DT Exchange (Digital Turbine)', 'https://www.digitalturbine.com/legal/privacy-policy'],
   digitalturbine: ['Digital Turbine (Fyber and AdColony)', 'https://www.digitalturbine.com/legal/privacy-policy'],
   inmobi: ['InMobi', 'https://advertising.inmobi.com/privacy-policy'],
   yandex: ['Yandex Ads and AppMetrica', 'https://yandex.com/legal/confidential/en/'],
@@ -306,11 +307,11 @@ export const games = [
 // Games with a store build but no page on the site yet: only their privacy policy is published.
 export const unlisted = [
   {
-    slug: 'animal-escape', name: 'Animal Escape: Save the Hen', id: 'com.yellowflashstudiosgames.animalrescue.puzzle',
+    slug: 'animal-escape', name: 'Animal Escape: Save the Hen', id: 'com.yellowflashstudios.savethefox.escape', by: 'MetriCode Publishers',
     privacy: {
       stored: 'your progress, the scenes you have collected and your settings',
-      ads: { via: 'admob', with: ['unity'] }, kids: true,
-      analytics: [['Google Analytics for Firebase', 'https://firebase.google.com/support/privacy']],
+      ads: { via: 'admob', with: ['unity', 'inmobi', 'dtexchange'] }, consent: 'settings',
+      analytics: [['Google Analytics for Firebase', 'https://firebase.google.com/support/privacy']], crashes: false,
     },
   },
 ];

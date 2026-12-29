@@ -219,7 +219,7 @@ function policy(g) {
       p.kids
         ? 'The game is for all ages, so we treat every player as a child. Ads are not personalised, and the game does not use the advertising ID.'
         : 'The game shows ads. Our advertising partners collect device information to show and measure them.',
-      p.analytics && (p.kids ? 'We use analytics to see how the game is played, for example which levels are too hard.' : 'We use analytics to see which levels are played and to find crashes.'),
+      p.analytics && (p.kids || p.crashes === false ? 'We use analytics to see how the game is played, for example which levels are too hard.' : 'We use analytics to see which levels are played and to find crashes.'),
       p.online && 'Online matches, friends and chat need a connection to other players.',
     ].filter(Boolean))));
 
@@ -260,7 +260,7 @@ function policy(g) {
   }
 
   if (p.analytics && p.kids) out.push(section('Analytics', `<p>To learn how the game is played, for example which levels are too hard, the game includes ${p.analytics.map(link).join(' and ')}. It receives a random ID for this installation, device and app details, your approximate location from your IP address, and events in the game, such as a level started or finished. Its advertising features are switched off.</p>`));
-  else if (p.analytics) out.push(section('Analytics and crash reports', `<p>To learn how the game is played, where it crashes and which adverts bring players to it, the game includes:</p>
+  else if (p.analytics) out.push(section(p.crashes === false ? 'Analytics' : 'Analytics and crash reports', `<p>To learn how the game is played${p.crashes === false ? '' : ', where it crashes'} and which adverts bring players to it, the game includes:</p>
   ${list(p.analytics.map(link))}
   <p>They receive device identifiers, device and app details, your approximate location from your IP address, and events in the game, such as a level started or finished.</p>`));
 
