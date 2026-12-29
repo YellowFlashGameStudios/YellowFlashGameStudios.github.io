@@ -177,7 +177,7 @@ export const games = [
     privacy: { stored: 'your progress, coins and settings', early: true },
   },
   {
-    slug: 'dont-feed-the-fox', name: 'Don’t Feed the Fox', id: 'com.yellowflashstudiosgames.animalrescue.puzzle',
+    slug: 'dont-feed-the-fox', name: 'Don’t Feed the Fox',
     live: false, type: 'Puzzle', lineup: 'fox', ios: true,
     line: 'Tap the animals home, one by one, and don’t let the fox see lunch.',
     alt: 'A worried-looking fox at night with a chicken sitting on its head.',
@@ -302,3 +302,15 @@ export const games = [
     ],
   },
 ].map((g) => ({ ...g, play: g.live ? play(g.id) : null }));
+
+// Games with a store build but no page on the site yet: only their privacy policy is published.
+export const unlisted = [
+  {
+    slug: 'animal-escape', name: 'Animal Escape: Save the Hen', id: 'com.yellowflashstudiosgames.animalrescue.puzzle',
+    privacy: {
+      stored: 'your progress, the scenes you have collected and your settings',
+      ads: { via: 'admob', with: ['unity'] }, kids: true,
+      analytics: [['Google Analytics for Firebase', 'https://firebase.google.com/support/privacy']],
+    },
+  },
+];

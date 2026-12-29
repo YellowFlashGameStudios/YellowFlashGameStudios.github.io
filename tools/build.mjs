@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { studio, partners, games } from './games.mjs';
+import { studio, partners, games, unlisted } from './games.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sizes = JSON.parse(readFileSync(join(root, 'tools/sizes.json')));
@@ -216,8 +216,10 @@ function policy(g) {
     : [
       'You do not need an account. We never ask for your real name, email address, phone number, contacts, photos or precise location.',
       `Your ${p.analytics ? 'saved ' : ''}progress and settings stay on your device.`,
-      'The game shows ads. Our advertising partners collect device information to show and measure them.',
-      p.analytics && 'We use analytics to see which levels are played and to find crashes.',
+      p.kids
+        ? 'The game is for all ages, so we treat every player as a child. Ads are not personalised, and the game does not use the advertising ID.'
+        : 'The game shows ads. Our advertising partners collect device information to show and measure them.',
+      p.analytics && (p.kids ? 'We use analytics to see how the game is played, for example which levels are too hard.' : 'We use analytics to see which levels are played and to find crashes.'),
       p.online && 'Online matches, friends and chat need a connection to other players.',
     ].filter(Boolean))));
 
@@ -235,7 +237,17 @@ function policy(g) {
   if (p.ads) {
     const via = p.ads.via && partners[p.ads.via];
     const who = !via ? 'Ads are supplied by advertising networks.' : others.length ? `Ads are requested through ${link(via)}, which may show ads from these partners:` : `Ads are shown through ${link(via)}.`;
-    out.push(section('Advertising', `<p>${who}</p>
+    if (p.kids) out.push(section('Advertising', `<p>${who}</p>
+  ${list(others.map(link))}
+  <p>We tell them that every player may be a child, and we ask for ads that suit all ages. To show ads that are not personalised, limit how often you see the same one, measure them and prevent fraud, these companies may collect:</p>
+  ${list([
+    'your IP address, which gives an approximate location such as your city or country',
+    'device details such as model, system version, language, screen size and network type',
+    'identifiers for this installation of the game. They are not your phone’s advertising ID',
+    'which ads you saw or tapped, and basic information about when the game was open',
+  ])}
+  <p>Some ads play only if you choose to watch them. Each company handles this data under its own privacy policy, linked above.</p>`));
+    else out.push(section('Advertising', `<p>${who}</p>
   ${others.length ? list(others.map(link)) : ''}
   <p>To choose, show and measure ads, and to prevent fraud, ${others.length || !via ? 'these companies' : 'Google'} may collect:</p>
   ${list([
@@ -247,7 +259,8 @@ function policy(g) {
   <p>Depending on where you live and what you choose, ads may be personalised. Each company handles this data under its own privacy policy${via ? ', linked above' : ''}.</p>`));
   }
 
-  if (p.analytics) out.push(section('Analytics and crash reports', `<p>To learn how the game is played, where it crashes and which adverts bring players to it, the game includes:</p>
+  if (p.analytics && p.kids) out.push(section('Analytics', `<p>To learn how the game is played, for example which levels are too hard, the game includes ${p.analytics.map(link).join(' and ')}. It receives a random ID for this installation, device and app details, your approximate location from your IP address, and events in the game, such as a level started or finished. Its advertising features are switched off.</p>`));
+  else if (p.analytics) out.push(section('Analytics and crash reports', `<p>To learn how the game is played, where it crashes and which adverts bring players to it, the game includes:</p>
   ${list(p.analytics.map(link))}
   <p>They receive device identifiers, device and app details, your approximate location from your IP address, and events in the game, such as a level started or finished.</p>`));
 
@@ -262,18 +275,22 @@ function policy(g) {
     p.consent === 'settings' && 'Where the law requires it, Google asks for your consent before ads load. You can change your answer later in the game’s settings.',
     p.consent === 'message' && 'Where the law requires it, a message from Google asks whether you accept personalised ads.',
     p.ios && 'On iPhone and iPad, open Settings, then Privacy and Security, then Tracking, to change whether the game may use your advertising identifier.',
-    'In Android, open Settings, then Privacy, then Ads, to reset or delete your advertising ID. The names of these menus differ between phones.',
+    p.kids
+      ? 'Uninstall the game or clear its data in Android’s settings to delete your progress and reset the random IDs described above.'
+      : 'In Android, open Settings, then Privacy, then Ads, to reset or delete your advertising ID. The names of these menus differ between phones.',
+    p.kids && 'Parents and guardians can write to us to ask what data a child’s device has sent, or to have it deleted.',
     'Depending on where you live, you may have the right to see, correct or delete personal data, to object to its use, or to opt out of its sale or sharing for advertising. We do not keep player accounts or a database of players. For data held by a partner, use the links above, or write to us and we will help you reach the right one.',
   ].filter(Boolean))));
 
   out.push(section('How long data is kept', `<p>${p.early ? 'Your progress is deleted when you uninstall the game. We hold no data about you.' : 'Your progress is deleted when you uninstall the game. We keep no copy of what our partners receive. They keep it for as long as their own policies say.'}</p>`));
-  out.push(section('Children', `<p>${p.horror ? `${name} is a horror game and is not meant for children under 13.` : `${name} is meant for players aged 13 and over.`} We do not knowingly collect personal information from children under 13. If you believe a child has given us personal information, please write to us.</p>`));
+  if (p.kids) out.push(section('Children', `<p>${name} is for all ages, including children under 13. We do not ask players for their name, age, email address or any other personal details, and there is no chat. The technical data described above is collected automatically. It is used only to run the game, show ads that are not personalised, and see how the game is played.</p>`));
+  else out.push(section('Children', `<p>${p.horror ? `${name} is a horror game and is not meant for children under 13.` : `${name} is meant for players aged 13 and over.`} We do not knowingly collect personal information from children under 13. If you believe a child has given us personal information, please write to us.</p>`));
   out.push(section('Changes', '<p>If the game starts using data in a new way, we will update this page and the date at the top.</p>'));
   out.push(section('Contact', `<p>Write to ${mail}.</p>`));
   return out.join('\n  ');
 }
 
-for (const g of games.filter((x) => x.privacy)) {
+for (const g of [...games, ...unlisted].filter((x) => x.privacy)) {
   const up = '../../';
   save(`privacy/${g.slug}/index.html`, `${head({ up, path: `privacy/${g.slug}/`, title: `Privacy policy: ${g.name}`, desc: `What data ${g.name} uses, who receives it, and the choices you have.` })}
 <body class="doc">
@@ -281,7 +298,7 @@ ${bar(up)}
 <main>
   <h1>Privacy policy: ${esc(g.name)}</h1>
   <p class="date">Last updated ${studio.policyDate}</p>
-  <p>This policy covers the ${g.ios ? 'Android and iOS' : 'Android'} game <a href="${up}games/${g.slug}/">${esc(g.name)}</a> (${g.id}), made by ${studio.name}${g.by ? ` and published on Google Play by ${g.by}` : ''}.</p>
+  <p>This policy covers the ${g.ios ? 'Android and iOS' : 'Android'} game ${unlisted.includes(g) ? esc(g.name) : `<a href="${up}games/${g.slug}/">${esc(g.name)}</a>`}${g.id ? ` (${g.id})` : ''}, made by ${studio.name}${g.by ? ` and published on Google Play by ${g.by}` : ''}.</p>
   ${policy(g)}
   <p class="all"><a href="${up}privacy/">Policies for our other games</a></p>
 </main>
@@ -296,7 +313,7 @@ ${bar('../')}
   <p class="date">Last updated ${studio.policyDate}</p>
   <p>Each game uses different services, so each one has its own policy.</p>
   <ul class="policies">
-    ${order.filter((g) => g.privacy).map((g) => `<li><a href="${g.slug}/">${esc(g.name)}</a></li>`).join('\n    ')}
+    ${[...order, ...unlisted].filter((g) => g.privacy).map((g) => `<li><a href="${g.slug}/">${esc(g.name)}</a></li>`).join('\n    ')}
   </ul>
   <p>Our other games are still being made and cannot be downloaded yet. Each one gets its own policy here before it is released.</p>
   <h2>This website</h2>
