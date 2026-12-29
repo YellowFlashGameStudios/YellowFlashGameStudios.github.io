@@ -9,7 +9,6 @@ export const studio = {
 };
 
 const play = (id) => `https://play.google.com/store/apps/details?id=${id}`;
-const METRICODE = 'MetriCode Publishers';
 
 // Companies that receive data from a game, with their own privacy pages.
 export const partners = {
@@ -68,7 +67,7 @@ export const games = [
     },
   },
   {
-    slug: 'kadeos-jet-rush-royale', name: 'Kadeo’s Jet Rush Royale', id: 'com.yellowflashstudios.kadeosjetrushroyale', by: METRICODE,
+    slug: 'kadeos-jet-rush-royale', name: 'Kadeo’s Jet Rush Royale', id: 'com.yellowflashstudios.kadeosjetrushroyale',
     live: true, type: 'Arcade jet racing', lineup: 'jet', video: true,
     line: 'Race 19 rival pilots through the city. Roll, dodge and fire back.',
     alt: 'A blue jet and a yellow jet racing low between city towers.',
@@ -107,7 +106,7 @@ export const games = [
     },
   },
   {
-    slug: 'basket-delivery-puzzle-sort', name: 'Basket Delivery Puzzle Sort', id: 'com.yellowflashstudios.deliverbasletsortpuzzle', by: METRICODE,
+    slug: 'basket-delivery-puzzle-sort', name: 'Basket Delivery Puzzle Sort', id: 'com.yellowflashstudios.deliverbasletsortpuzzle',
     live: true, type: 'Colour sorting puzzle', lineup: 'basket', video: true,
     line: 'Spill the marbles, sort the colours, load the truck.',
     alt: 'Boxes of coloured marbles above a round conveyor, with a red truck driving off full of baskets.',

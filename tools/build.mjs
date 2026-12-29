@@ -315,6 +315,9 @@ ${bar('/')}
 </main>
 ${foot('/')}`);
 
-writeFileSync(join(root, 'app-ads.txt'), 'google.com, pub-2120999520763279, DIRECT, f08c47fec0942fa0\n');
+writeFileSync(join(root, 'app-ads.txt'), [
+  'google.com, pub-2120999520763279, DIRECT, f08c47fec0942fa0', // AdMob, all games that use it
+  'tappx.com, a760b835e, DIRECT, 9f375a07da0318ec', // Tappx, from Snake Queen Revenge's earlier app-ads.txt
+].join('\n') + '\n');
 writeFileSync(join(root, '.nojekyll'), '');
 console.log(`Built ${games.length} games, ${live.length} live and ${soon.length} in development.`);
