@@ -332,11 +332,19 @@ ${bar('/')}
 </main>
 ${foot('/')}`);
 
-writeFileSync(join(root, 'app-ads.txt'), [
+// Lines that two networks share are written once: the first one stays.
+const adLines = new Map();
+for (const line of [
   'google.com, pub-2120999520763279, DIRECT, f08c47fec0942fa0', // AdMob, all games that use it
   'tappx.com, a760b835e, DIRECT, 9f375a07da0318ec', // Tappx, from Snake Queen Revenge's earlier app-ads.txt
   // Unity Ads: the list from Unity Dashboard > Monetization > Organization settings. Unity changes it, so check it monthly.
   ...readFileSync(join(root, 'tools', 'app-ads-unity.txt'), 'utf8').trim().split(/\r?\n/),
-].join('\n') + '\n');
+  // Liftoff: the list from its dashboard, Account > Advanced > Download app-ads.txt, with our account ID in the first two lines.
+  ...readFileSync(join(root, 'tools', 'app-ads-liftoff.txt'), 'utf8').trim().split(/\r?\n/),
+]) {
+  const key = line.replace(/\s/g, '').toLowerCase();
+  if (!adLines.has(key)) adLines.set(key, line);
+}
+writeFileSync(join(root, 'app-ads.txt'), [...adLines.values()].join('\n') + '\n');
 writeFileSync(join(root, '.nojekyll'), '');
 console.log(`Built ${games.length} games, ${live.length} live and ${soon.length} in development.`);
