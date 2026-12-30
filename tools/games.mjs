@@ -58,7 +58,8 @@ export const games = [
     shotAlt: ['Drawing of the gang’s leader in a red beret with riders behind him.', 'Drawing of the leader holding up a glowing blue stone.', 'A level from above, with walls, torches, gates and two guards.', 'The title screen over the first level.'],
     privacy: {
       stored: 'the levels you have finished, your gems and your settings',
-      ads: { via: 'admob', with: [] },
+      updated: '30 December 2026',
+      ads: { via: 'admob', with: ['applovin', 'liftoff', 'mintegral', 'unity'] },
       analytics: [
         ['Google Analytics for Firebase and Firebase Crashlytics', 'https://firebase.google.com/support/privacy'],
         ['GameAnalytics', 'https://www.gameanalytics.com/trust/privacy-notice'],

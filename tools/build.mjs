@@ -297,7 +297,7 @@ for (const g of [...games, ...unlisted].filter((x) => x.privacy)) {
 ${bar(up)}
 <main>
   <h1>Privacy policy: ${esc(g.name)}</h1>
-  <p class="date">Last updated ${studio.policyDate}</p>
+  <p class="date">Last updated ${g.privacy.updated ?? studio.policyDate}</p>
   <p>This policy covers the ${g.ios ? 'Android and iOS' : 'Android'} game ${unlisted.includes(g) ? esc(g.name) : `<a href="${up}games/${g.slug}/">${esc(g.name)}</a>`}${g.id ? ` (${g.id})` : ''}, made by ${studio.name}${g.by ? ` and published on Google Play by ${g.by}` : ''}.</p>
   ${policy(g)}
   <p class="all"><a href="${up}privacy/">Policies for our other games</a></p>
