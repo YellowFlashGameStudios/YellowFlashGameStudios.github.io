@@ -342,6 +342,8 @@ for (const line of [
   ...readFileSync(join(root, 'tools', 'app-ads-unity.txt'), 'utf8').trim().split(/\r?\n/),
   // Liftoff: the list from its dashboard, Account > Advanced > Download app-ads.txt, with our account ID in the first two lines.
   ...readFileSync(join(root, 'tools', 'app-ads-liftoff.txt'), 'utf8').trim().split(/\r?\n/),
+  // InMobi: the "Exhaustive sellers list" from its dashboard, Inventory > app-ads.txt. Its first line, DIRECT, is our own.
+  ...readFileSync(join(root, 'tools', 'app-ads-inmobi.txt'), 'utf8').trim().split(/\r?\n/),
 ]) {
   const key = line.replace(/\s/g, '').toLowerCase();
   if (!adLines.has(key)) adLines.set(key, line);
