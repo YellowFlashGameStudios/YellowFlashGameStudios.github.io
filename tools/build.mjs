@@ -337,6 +337,7 @@ const adLines = new Map();
 for (const line of [
   'google.com, pub-2120999520763279, DIRECT, f08c47fec0942fa0', // AdMob, all games that use it
   'tappx.com, a760b835e, DIRECT, 9f375a07da0318ec', // Tappx, from Snake Queen Revenge's earlier app-ads.txt
+  'facebook.com, 1689978572794045, RESELLER, c3e20eee3f780d68', // Meta Audience Network: the business ID covers all games
   // Unity Ads: the list from Unity Dashboard > Monetization > Organization settings. Unity changes it, so check it monthly.
   ...readFileSync(join(root, 'tools', 'app-ads-unity.txt'), 'utf8').trim().split(/\r?\n/),
   // Liftoff: the list from its dashboard, Account > Advanced > Download app-ads.txt, with our account ID in the first two lines.
